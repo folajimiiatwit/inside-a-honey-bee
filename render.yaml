@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: inside-a-honey-bee
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: >-
+      python -m streamlit run Honey_Bee_V4_Complete.py
+      --server.address=0.0.0.0 --server.port="$PORT" --server.headless=true
+      --global.developmentMode=false --browser.gatherUsageStats=false
+      --theme.base=light "--theme.primaryColor=#81611e"
+      "--theme.backgroundColor=#faf8ef" "--theme.secondaryBackgroundColor=#ececdf"
+      "--theme.textColor=#32382c" --theme.font=serif
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.14"
